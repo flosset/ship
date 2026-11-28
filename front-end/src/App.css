@@ -89,6 +89,23 @@
   background-color: #312e81;
 }
 
+.ocean-cell--whirlpool {
+  background-color: #0e7490;
+}
+
+.ocean-cell--whirlpool .cell-icon {
+  animation: whirlpool-spin 4s linear infinite;
+}
+
+@keyframes whirlpool-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .cell-bg-img {
   width: 100%;
   height: 100%;

@@ -9,7 +9,7 @@ interface OceanBoardProps {
 const toKey = (x: number, y: number) => `${x},${y}`;
 
 export function OceanBoard({ game }: OceanBoardProps) {
-  const { dimension, ship, treasure, pirates, seaMonsters, islands } = game;
+  const { dimension, ship, treasure, pirates, seaMonsters, whirlpools, islands } = game;
 
   const islandSet = useMemo(
     () => new Set(islands.map((p) => toKey(p.x, p.y))),
@@ -24,6 +24,11 @@ export function OceanBoard({ game }: OceanBoardProps) {
   const monsterSet = useMemo(
     () => new Set(seaMonsters.map((m) => toKey(m.x, m.y))),
     [seaMonsters],
+  );
+
+  const whirlpoolMap = useMemo(
+    () => new Map(whirlpools.map((w) => [toKey(w.entry.x, w.entry.y), w.exit])),
+    [whirlpools],
   );
 
   const cells: { key: string; type: CellType; tooltip?: string }[] = [];
@@ -45,6 +50,10 @@ export function OceanBoard({ game }: OceanBoardProps) {
       } else if (treasure.x === x && treasure.y === y) {
         type = 'treasure';
         tooltip = 'Hidden Treasure';
+      } else if (whirlpoolMap.has(key)) {
+        const exit = whirlpoolMap.get(key)!;
+        type = 'whirlpool';
+        tooltip = `Whirlpool → (${exit.x}, ${exit.y})`;
       } else if (islandSet.has(key)) {
         type = 'island';
       }

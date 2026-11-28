@@ -13,27 +13,26 @@ import com.example.factory.PatrolPirateFactory;
 import com.example.factory.PirateShipFactory;
 
 /**
- * Headless game controller coordinating all five design patterns:
- * - Singleton: OceanMap.getInstance()
- * - Observer: Ship (Observable) notifying PirateShips (Observers)
- * - Strategy: PirateMovementStrategy implementations on PirateShip
- * - Factory Method: PirateShipFactory subclasses creating pirate types
- * - Composite: SeaMonsterComponent tree (MonsterPod + SeaMonster)
+ * Main game controller that manages the ocean map, player ship,
+ * pirate ships, sea monsters, whirlpools, and win/loss state.
  */
 public class Game {
     private final OceanMap oceanMap;
     private final Ship ship;
     private final List<PirateShip> pirates = new ArrayList<>();
     private final MonsterPod monsterSwarm = new MonsterPod("Ocean Swarm");
+    private final List<Whirlpool> whirlpools = new ArrayList<>();
     private final int treasureX;
     private final int treasureY;
     private final Random random = new Random();
 
+    private static final String DEFAULT_MESSAGE =
+            "Find the treasure before the pirates or sea monsters catch you!";
+
     private GameStatus status = GameStatus.PLAYING;
-    private String message = "Find the treasure before the pirates or sea monsters catch you!";
+    private String message = DEFAULT_MESSAGE;
 
     public Game() {
-        // Singleton: obtain and reset the single shared OceanMap instance.
         this.oceanMap = OceanMap.getInstance();
         this.oceanMap.reset();
 
@@ -43,6 +42,7 @@ public class Game {
         this.treasureY = treasurePos[1];
         createPirates();
         createSeaMonsters();
+        createWhirlpools();
     }
 
     private Ship createShip() {
@@ -84,7 +84,7 @@ public class Game {
         int dim = oceanMap.getDimension();
         List<int[]> guardWaypoints = buildPatrolWaypoints(treasureX, treasureY, 3);
 
-        // Factory Method: each concrete factory creates a different pirate ship type.
+        // create one pirate of each type using the factory subclasses
         PirateShipFactory[] factories = {
             new ChaserPirateFactory(),
             new InterceptorPirateFactory(),
@@ -125,8 +125,7 @@ public class Game {
         int dim = oceanMap.getDimension();
         int mid = dim / 2;
 
-        // Composite hierarchy: root "Ocean Swarm" contains a nested "Northern Pod"
-        // (two sea monsters) plus a standalone "Southern Leviathan" leaf monster.
+        // group two monsters into a sub-pod and add one standalone monster to the swarm
         MonsterPod northernPod = new MonsterPod("Northern Pod");
         addMonsterInZone(northernPod, mid - 3, mid + 2, 2, mid - 2);
         addMonsterInZone(northernPod, 2, mid - 2, mid, dim - 3);
@@ -140,6 +139,42 @@ public class Game {
         if (start != null) {
             targetPod.add(new SeaMonster(start[0], start[1], minX, maxX, minY, maxY, oceanMap));
         }
+    }
+
+    private void createWhirlpools() {
+        int dim = oceanMap.getDimension();
+        int pairsToCreate = 2;
+
+        for (int i = 0; i < pairsToCreate; i++) {
+            int[] entry = findRandomFreeCell(dim);
+            int[] exit = findRandomFreeCellFarFrom(dim, entry[0], entry[1], 5);
+            if (entry != null && exit != null) {
+                whirlpools.add(new Whirlpool(entry[0], entry[1], exit[0], exit[1]));
+            }
+        }
+    }
+
+    private int[] findRandomFreeCell(int dim) {
+        for (int attempt = 0; attempt < 200; attempt++) {
+            int x = random.nextInt(dim);
+            int y = random.nextInt(dim);
+            if (isFreeSpawnCell(x, y)) {
+                return new int[] { x, y };
+            }
+        }
+        return null;
+    }
+
+    private int[] findRandomFreeCellFarFrom(int dim, int fromX, int fromY, int minDist) {
+        for (int attempt = 0; attempt < 200; attempt++) {
+            int x = random.nextInt(dim);
+            int y = random.nextInt(dim);
+            int dist = Math.abs(x - fromX) + Math.abs(y - fromY);
+            if (dist >= minDist && isFreeSpawnCell(x, y)) {
+                return new int[] { x, y };
+            }
+        }
+        return findRandomFreeCell(dim);
     }
 
     private int[] findOpenCellInZone(int minX, int maxX, int minY, int maxY) {
@@ -191,6 +226,12 @@ public class Game {
                 return false;
             }
         }
+        for (Whirlpool w : whirlpools) {
+            if ((w.getEntryX() == x && w.getEntryY() == y)
+                    || (w.getExitX() == x && w.getExitY() == y)) {
+                return false;
+            }
+        }
         return !monsterSwarm.occupies(x, y);
     }
 
@@ -228,10 +269,23 @@ public class Game {
             }
         }
 
-        // Observer: triggers all PirateShips to move using their assigned Strategy.
-        ship.setLocation(nextX, nextY);
+        int finalX = nextX;
+        int finalY = nextY;
+        message = DEFAULT_MESSAGE;
 
-        // Composite: single call moves all pods and individual sea monsters uniformly.
+        for (Whirlpool w : whirlpools) {
+            if (w.isEntry(nextX, nextY)) {
+                finalX = w.getExitX();
+                finalY = w.getExitY();
+                message = "Swept through a whirlpool to (" + finalX + ", " + finalY + ")!";
+                break;
+            }
+        }
+
+        // moving the ship notifies all observing pirates automatically
+        ship.setLocation(finalX, finalY);
+
+        // move every sea monster and pod in the swarm
         monsterSwarm.swim();
 
         evaluateEndConditions();
@@ -281,6 +335,10 @@ public class Game {
 
     public SeaMonsterComponent getMonsterSwarm() {
         return monsterSwarm;
+    }
+
+    public List<Whirlpool> getWhirlpools() {
+        return Collections.unmodifiableList(whirlpools);
     }
 
     public int getTreasureX() {

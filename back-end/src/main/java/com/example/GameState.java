@@ -21,6 +21,7 @@ public class GameState {
         Ship ship = game.getShip();
         List<PirateShip> pirates = game.getPirates();
         List<int[]> monsterPositions = game.getMonsterSwarm().getPositions();
+        List<Whirlpool> whirlpools = game.getWhirlpools();
         int dim = map.getDimension();
 
         StringBuilder sb = new StringBuilder();
@@ -46,6 +47,15 @@ public class GameState {
             int[] pos = monsterPositions.get(i);
             if (i > 0) sb.append(",");
             sb.append("{\"x\":").append(pos[0]).append(",\"y\":").append(pos[1]).append("}");
+        }
+        sb.append("],");
+
+        sb.append("\"whirlpools\":[");
+        for (int i = 0; i < whirlpools.size(); i++) {
+            Whirlpool w = whirlpools.get(i);
+            if (i > 0) sb.append(",");
+            sb.append("{\"entry\":{\"x\":").append(w.getEntryX()).append(",\"y\":").append(w.getEntryY())
+              .append("},\"exit\":{\"x\":").append(w.getExitX()).append(",\"y\":").append(w.getExitY()).append("}}");
         }
         sb.append("],");
 

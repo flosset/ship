@@ -1,4 +1,11 @@
-export type CellType = 'water' | 'island' | 'ship' | 'pirate' | 'monster' | 'treasure';
+export type CellType =
+  | 'water'
+  | 'island'
+  | 'ship'
+  | 'pirate'
+  | 'monster'
+  | 'treasure'
+  | 'whirlpool';
 
 interface OceanCellProps {
   type: CellType;
@@ -14,6 +21,7 @@ const CELL_IMAGES: Partial<Record<CellType, { src: string; alt: string }>> = {
 const CELL_ICONS: Partial<Record<CellType, string>> = {
   treasure: '🪙',
   monster: '🐙',
+  whirlpool: '🌀',
 };
 
 export function OceanCell({ type, tooltip }: OceanCellProps) {

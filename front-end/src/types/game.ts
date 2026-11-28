@@ -10,6 +10,11 @@ export interface Pirate extends Point {
   strategy: string;
 }
 
+export interface Whirlpool {
+  entry: Point;
+  exit: Point;
+}
+
 export interface GameState {
   dimension: number;
   status: GameStatus;
@@ -18,5 +23,6 @@ export interface GameState {
   treasure: Point;
   pirates: Pirate[];
   seaMonsters: Point[];
+  whirlpools: Whirlpool[];
   islands: Point[];
 }
