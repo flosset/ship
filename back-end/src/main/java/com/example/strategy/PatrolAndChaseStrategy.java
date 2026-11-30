@@ -5,9 +5,7 @@ import com.example.OceanMap;
 import com.example.Ship;
 
 /**
- * Guard/Patrol strategy: patrols a set of waypoints (e.g., around the treasure)
- * while Columbus is far away, and aggressively chases once Columbus enters
- * its detection radius.
+ * Guard/Patrol strategy
  */
 public class PatrolAndChaseStrategy implements PirateMovementStrategy {
     private static final int DETECTION_RADIUS = 7;

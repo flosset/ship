@@ -240,22 +240,6 @@
   cursor: not-allowed;
 }
 
-.controls-hint {
-  margin: 0;
-  font-size: 0.8rem;
-  color: #94a3b8;
-  text-align: center;
-}
-
-.legend {
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  font-size: 0.82rem;
-  color: #cbd5e1;
-  padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
 
 .reset-btn {
   width: 100%;

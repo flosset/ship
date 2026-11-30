@@ -6,8 +6,7 @@ import com.example.OceanMap;
 import com.example.Ship;
 
 /**
- * Smart Breadth-First Search (BFS) shortest-path chasing strategy.
- * Navigates around islands to close the distance to Columbus's ship.
+ * Breadth-First Search (BFS) 
  */
 public class BfsChaseStrategy implements PirateMovementStrategy {
 
@@ -21,10 +20,7 @@ public class BfsChaseStrategy implements PirateMovementStrategy {
         return "BFS Chase";
     }
 
-    /**
-     * Shared BFS helper that returns the first step along a shortest path
-     * from (startX, startY) to (targetX, targetY) avoiding islands.
-     */
+    
     public static int[] bfsStepToward(int startX, int startY, int targetX, int targetY, OceanMap map) {
         if (startX == targetX && startY == targetY) {
             return new int[] { startX, startY };

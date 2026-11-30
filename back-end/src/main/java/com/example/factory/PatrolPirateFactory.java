@@ -5,9 +5,7 @@ import com.example.OceanMap;
 import com.example.PirateShip;
 import com.example.strategy.PatrolAndChaseStrategy;
 
-/**
- * Concrete Creator that spawns a Patrol & Guard pirate ship assigned to patrol waypoints.
- */
+
 public class PatrolPirateFactory extends PirateShipFactory {
     private final List<int[]> waypoints;
 

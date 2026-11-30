@@ -6,8 +6,7 @@ import com.example.strategy.BfsChaseStrategy;
 import com.example.strategy.PirateMovementStrategy;
 
 /**
- * Pirate ship that observes Christopher Columbus's ship (Observer pattern)
- * and delegates movement decisions to a pluggable PirateMovementStrategy (Strategy pattern).
+ * Pirate ship 
  */
 public class PirateShip implements Observer {
     private int x;

@@ -5,9 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * Unit tests for OceanMap (Singleton pattern, grid bounds, islands, and BFS reachability).
- */
+
 class OceanMapTest {
     private OceanMap oceanMap;
 

@@ -1,8 +1,7 @@
 package com.example;
 
 /**
- * Represents a whirlpool that transports Columbus's ship from an entry cell
- * to a designated exit cell across the ocean (Snakes and Ladders mechanic).
+ * Represents a whirlpool 
  */
 public class Whirlpool {
     private final int entryX;

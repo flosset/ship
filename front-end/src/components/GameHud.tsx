@@ -77,13 +77,6 @@ export function GameHud({ game, isMoving, onMove, onReset }: GameHudProps) {
         </button>
       </div>
 
-      <p className="controls-hint">Use Arrow keys or WASD to sail</p>
-
-      <div className="legend">
-        <span className="legend-item">🪙 Treasure</span>
-        <span className="legend-item">🐙 Monster</span>
-        <span className="legend-item">🌀 Whirlpool</span>
-      </div>
 
       <button className="reset-btn" onClick={onReset}>
         {isGameOver ? 'Play Again' : 'New Game'}

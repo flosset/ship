@@ -4,9 +4,6 @@ import com.example.OceanMap;
 import com.example.PirateShip;
 import com.example.strategy.BfsChaseStrategy;
 
-/**
- * Concrete Creator that spawns a BFS Chaser pirate ship.
- */
 public class ChaserPirateFactory extends PirateShipFactory {
 
     @Override

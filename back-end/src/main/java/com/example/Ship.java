@@ -3,8 +3,7 @@ package com.example;
 import java.util.Observable;
 
 /**
- * Christopher Columbus's ship (Subject/Observable in the Observer pattern).
- * Tracks both position and last movement heading so intercepting pirates can predict motion.
+ * ship (Subject/Observable
  */
 public class Ship extends Observable {
     private int x;

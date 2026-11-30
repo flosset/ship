@@ -5,9 +5,7 @@ import java.util.Queue;
 import java.util.Random;
 
 /**
- * Singleton representing the single shared ocean grid of water and islands.
- * Ensures all game entities (Ship, PirateShips, SeaMonsters) reference the
- * exact same map instance.
+ * Singleton 
  */
 public class OceanMap {
     public static final int DEFAULT_DIMENSION = 20;
@@ -22,9 +20,7 @@ public class OceanMap {
         reset(dimension, islandCount);
     }
 
-    /**
-     * Returns the single shared OceanMap instance, creating it lazily if needed.
-     */
+    
     public static synchronized OceanMap getInstance() {
         if (instance == null) {
             instance = new OceanMap(DEFAULT_DIMENSION, DEFAULT_ISLAND_COUNT);
@@ -33,7 +29,7 @@ public class OceanMap {
     }
 
     /**
-     * Resets the shared ocean map with default dimensions and a fresh random island layout.
+     * Resets the shared ocean map 
      */
     public void reset() {
         reset(DEFAULT_DIMENSION, DEFAULT_ISLAND_COUNT);
@@ -69,9 +65,7 @@ public class OceanMap {
         return myGrid[x][y];
     }
 
-    /**
-     * Checks via BFS whether (targetX, targetY) is reachable over water from (startX, startY).
-     */
+    
     public boolean isReachable(int startX, int startY, int targetX, int targetY) {
         if (isBlocked(startX, startY) || isBlocked(targetX, targetY)) {
             return false;

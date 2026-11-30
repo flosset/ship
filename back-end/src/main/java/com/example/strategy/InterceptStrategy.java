@@ -4,7 +4,7 @@ import com.example.OceanMap;
 import com.example.Ship;
 
 /**
- * Ambush/Intercept strategy: predicts 3 cells ahead of Columbus's current heading
+ * intercept strategy: predicts 3 cells ahead of Columbus's current heading
  * to cut off escape routes. Switches to direct pursuit when close.
  */
 public class InterceptStrategy implements PirateMovementStrategy {

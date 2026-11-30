@@ -4,9 +4,7 @@ import com.example.OceanMap;
 import com.example.PirateShip;
 import com.example.strategy.InterceptStrategy;
 
-/**
- * Concrete Creator that spawns an Interceptor/Ambush pirate ship.
- */
+
 public class InterceptorPirateFactory extends PirateShipFactory {
 
     @Override

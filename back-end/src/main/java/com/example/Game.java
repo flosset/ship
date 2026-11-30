@@ -12,10 +12,7 @@ import com.example.factory.InterceptorPirateFactory;
 import com.example.factory.PatrolPirateFactory;
 import com.example.factory.PirateShipFactory;
 
-/**
- * Main game controller that manages the ocean map, player ship,
- * pirate ships, sea monsters, whirlpools, and win/loss state.
- */
+
 public class Game {
     private final OceanMap oceanMap;
     private final Ship ship;
