@@ -33,6 +33,13 @@
             <version>2.3.0</version>
         </dependency>
 
+        <!-- JSON serialization for HTTP responses -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+
         <!-- JUnit 5 for unit tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>

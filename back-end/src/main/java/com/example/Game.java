@@ -7,9 +7,9 @@ import java.util.Random;
 import com.example.composite.MonsterPod;
 import com.example.composite.SeaMonster;
 import com.example.composite.SeaMonsterComponent;
+import com.example.factory.AmbushPirateFactory;
 import com.example.factory.ChaserPirateFactory;
-import com.example.factory.InterceptorPirateFactory;
-import com.example.factory.PatrolPirateFactory;
+import com.example.factory.GuardPirateFactory;
 import com.example.factory.PirateShipFactory;
 
 
@@ -84,8 +84,8 @@ public class Game {
         // create one pirate of each type using the factory subclasses
         PirateShipFactory[] factories = {
             new ChaserPirateFactory(),
-            new InterceptorPirateFactory(),
-            new PatrolPirateFactory(guardWaypoints)
+            new AmbushPirateFactory(),
+            new GuardPirateFactory(guardWaypoints)
         };
 
         int[][] preferredSpawns = {

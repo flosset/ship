@@ -9,8 +9,8 @@ This project extends the Assignment 2 Christopher Columbus Adventure game into a
 - **Treasure and Win Condition:** Place a treasure on a reachable water cell. If Columbus reaches the treasure before being caught, end the game and display a win message.
 - **Pirate Ships and AI Strategies:** Spawn three pirate ships that react whenever Columbus moves. Each pirate uses a different movement strategy:
   - *BFS Chase:* Finds the shortest path around islands to chase Columbus directly.
-  - *Intercept:* Aims a few cells ahead of Columbus's current heading to cut him off, switching to direct chase when close.
-  - *Patrol and Guard:* Patrols around the treasure while Columbus is far away, then chases once he gets within range.
+  - *Ambush:* Aims a few cells ahead of Columbus's current heading to cut him off, switching to direct chase when close.
+  - *Treasure Guard:* Patrols around the treasure while Columbus is far away, then chases once he gets within range.
 - **Sea Monsters:** Spawn sea monsters organized into groups (pods) that swim within bounded ocean zones each turn.
 - **Loss Condition:** End the game and display a loss message if a pirate ship or sea monster catches Columbus (or if Columbus sails into one).
 - **Whirlpools (Extension):** Place two whirlpool pairs on open water cells. Sailing into a whirlpool entry teleports Columbus to its linked exit cell and notifies the player.

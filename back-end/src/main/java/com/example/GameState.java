@@ -1,15 +1,62 @@
 package com.example;
 
+import java.util.ArrayList;
 import java.util.List;
+import com.google.gson.Gson;
 
 /**
- * Serializes the current Game into a JSON string to send back over HTTP.
+ * Snapshot DTO that converts the current Game into JSON using Gson.
  */
 public class GameState {
-    private final Game game;
+    private static final Gson GSON = new Gson();
+
+    private final int dimension;
+    private final String status;
+    private final String message;
+    private final PointDto ship;
+    private final PointDto treasure;
+    private final List<PirateDto> pirates;
+    private final List<PointDto> seaMonsters;
+    private final List<WhirlpoolDto> whirlpools;
+    private final List<PointDto> islands;
+
+    private record PointDto(int x, int y) {}
+    private record PirateDto(int x, int y, String strategy) {}
+    private record WhirlpoolDto(PointDto entry, PointDto exit) {}
 
     private GameState(Game game) {
-        this.game = game;
+        OceanMap map = game.getOceanMap();
+        Ship playerShip = game.getShip();
+
+        this.dimension = map.getDimension();
+        this.status = game.getStatus().name();
+        this.message = game.getMessage();
+        this.ship = new PointDto(playerShip.getX(), playerShip.getY());
+        this.treasure = new PointDto(game.getTreasureX(), game.getTreasureY());
+
+        this.pirates = game.getPirates().stream()
+                .map(p -> new PirateDto(p.getX(), p.getY(), p.getStrategyName()))
+                .toList();
+
+        this.seaMonsters = game.getMonsterSwarm().getPositions().stream()
+                .map(pos -> new PointDto(pos[0], pos[1]))
+                .toList();
+
+        this.whirlpools = game.getWhirlpools().stream()
+                .map(w -> new WhirlpoolDto(
+                        new PointDto(w.getEntryX(), w.getEntryY()),
+                        new PointDto(w.getExitX(), w.getExitY())))
+                .toList();
+
+        this.islands = new ArrayList<>();
+        boolean[][] grid = map.getMap();
+        for (int x = 0; x < dimension; x++) {
+            for (int y = 0; y < dimension; y++) {
+                if (grid[x][y]) {
+                    this.islands.add(new PointDto(x, y));
+                }
+            }
+        }
     }
 
     public static GameState forGame(Game game) {
@@ -17,66 +64,6 @@ public class GameState {
     }
 
     public String toJson() {
-        OceanMap map = game.getOceanMap();
-        Ship ship = game.getShip();
-        List<PirateShip> pirates = game.getPirates();
-        List<int[]> monsterPositions = game.getMonsterSwarm().getPositions();
-        List<Whirlpool> whirlpools = game.getWhirlpools();
-        int dim = map.getDimension();
-
-        StringBuilder sb = new StringBuilder();
-        sb.append("{");
-        sb.append("\"dimension\":").append(dim).append(",");
-        sb.append("\"status\":\"").append(game.getStatus().name()).append("\",");
-        sb.append("\"message\":\"").append(escapeJson(game.getMessage())).append("\",");
-        sb.append("\"ship\":{\"x\":").append(ship.getX()).append(",\"y\":").append(ship.getY()).append("},");
-        sb.append("\"treasure\":{\"x\":").append(game.getTreasureX()).append(",\"y\":").append(game.getTreasureY()).append("},");
-
-        sb.append("\"pirates\":[");
-        for (int i = 0; i < pirates.size(); i++) {
-            PirateShip p = pirates.get(i);
-            if (i > 0) sb.append(",");
-            sb.append("{\"x\":").append(p.getX())
-              .append(",\"y\":").append(p.getY())
-              .append(",\"strategy\":\"").append(escapeJson(p.getStrategyName())).append("\"}");
-        }
-        sb.append("],");
-
-        sb.append("\"seaMonsters\":[");
-        for (int i = 0; i < monsterPositions.size(); i++) {
-            int[] pos = monsterPositions.get(i);
-            if (i > 0) sb.append(",");
-            sb.append("{\"x\":").append(pos[0]).append(",\"y\":").append(pos[1]).append("}");
-        }
-        sb.append("],");
-
-        sb.append("\"whirlpools\":[");
-        for (int i = 0; i < whirlpools.size(); i++) {
-            Whirlpool w = whirlpools.get(i);
-            if (i > 0) sb.append(",");
-            sb.append("{\"entry\":{\"x\":").append(w.getEntryX()).append(",\"y\":").append(w.getEntryY())
-              .append("},\"exit\":{\"x\":").append(w.getExitX()).append(",\"y\":").append(w.getExitY()).append("}}");
-        }
-        sb.append("],");
-
-        sb.append("\"islands\":[");
-        boolean firstIsland = true;
-        boolean[][] grid = map.getMap();
-        for (int x = 0; x < dim; x++) {
-            for (int y = 0; y < dim; y++) {
-                if (grid[x][y]) {
-                    if (!firstIsland) sb.append(",");
-                    sb.append("{\"x\":").append(x).append(",\"y\":").append(y).append("}");
-                    firstIsland = false;
-                }
-            }
-        }
-        sb.append("]");
-        sb.append("}");
-        return sb.toString();
-    }
-
-    private String escapeJson(String text) {
-        return text.replace("\\", "\\\\").replace("\"", "\\\"");
+        return GSON.toJson(this);
     }
 }

@@ -57,7 +57,7 @@ class OceanMapTest {
         oceanMap.setCell(3, 4, false);
         assertFalse(oceanMap.isBlocked(3, 4));
 
-        // Out-of-bounds setCell should not throw
+        // Should not throw exception
         assertDoesNotThrow(() -> oceanMap.setCell(-5, 99, true));
     }
 

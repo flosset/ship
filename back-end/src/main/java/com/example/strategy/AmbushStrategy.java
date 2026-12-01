@@ -4,10 +4,10 @@ import com.example.OceanMap;
 import com.example.Ship;
 
 /**
- * intercept strategy: predicts 3 cells ahead of Columbus's current heading
- * to cut off escape routes. Switches to direct pursuit when close.
+ * Tries to cut Columbus off by aiming up to 3 tiles ahead of where he is heading.
+ * Switches to chasing him directly once the pirate gets close.
  */
-public class InterceptStrategy implements PirateMovementStrategy {
+public class AmbushStrategy implements PirateMovementStrategy {
     private static final int LOOKAHEAD_STEPS = 3;
     private static final int DIRECT_CHASE_DISTANCE = 3;
 
@@ -33,7 +33,6 @@ public class InterceptStrategy implements PirateMovementStrategy {
         }
 
         int[] next = BfsChaseStrategy.bfsStepToward(pirateX, pirateY, aimX, aimY, map);
-        // If already standing on the intercept point, close in directly on the ship.
         if (next[0] == pirateX && next[1] == pirateY) {
             return BfsChaseStrategy.bfsStepToward(pirateX, pirateY, ship.getX(), ship.getY(), map);
         }
@@ -42,6 +41,6 @@ public class InterceptStrategy implements PirateMovementStrategy {
 
     @Override
     public String getName() {
-        return "Intercept";
+        return "Ambush";
     }
 }

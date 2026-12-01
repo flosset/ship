@@ -5,21 +5,22 @@ import com.example.OceanMap;
 import com.example.Ship;
 
 /**
- * Guard/Patrol strategy
+ * Patrols a set of waypoints around the treasure while Columbus is far away,
+ * then switches to chasing once he gets within detection range.
  */
-public class PatrolAndChaseStrategy implements PirateMovementStrategy {
+public class GuardStrategy implements PirateMovementStrategy {
     private static final int DETECTION_RADIUS = 7;
 
     private final List<int[]> waypoints;
     private int currentWaypointIndex = 0;
 
-    public PatrolAndChaseStrategy(List<int[]> waypoints) {
+    public GuardStrategy(List<int[]> waypoints) {
         this.waypoints = waypoints;
     }
 
     @Override
     public int[] computeNextMove(int pirateX, int pirateY, Ship ship, OceanMap map) {
-        int distanceToShip = Math.abs(pirateX - ship.getX()) + Math.abs(pirateY - ship.getY());
+        int distanceToShip = Math.abs(pirateX - ship.getX()) + Math.abs(pirateY - ship.getY()); // manhattan distance
         if (distanceToShip <= DETECTION_RADIUS || waypoints.isEmpty()) {
             return BfsChaseStrategy.bfsStepToward(pirateX, pirateY, ship.getX(), ship.getY(), map);
         }
@@ -35,6 +36,6 @@ public class PatrolAndChaseStrategy implements PirateMovementStrategy {
 
     @Override
     public String getName() {
-        return "Patrol & Guard";
+        return "Treasure Guard";
     }
 }
