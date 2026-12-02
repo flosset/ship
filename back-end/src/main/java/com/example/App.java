@@ -64,7 +64,7 @@ public class App extends NanoHTTPD {
             default:
                 return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/plain", "Not Found");
         }
-        // Convert current game state to JSON and return it with JSON content type
+        // Convert current game state to json and return it 
         String json = GameState.forGame(this.game).toJson();
         return newFixedLengthResponse(Response.Status.OK, "application/json", json);
     }

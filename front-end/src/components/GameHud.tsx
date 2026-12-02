@@ -52,28 +52,28 @@ export function GameHud({ game, isMoving, onMove, onReset }: GameHudProps) {
           onClick={() => onMove('north')}
           disabled={controlsDisabled}
         >
-          &uarr;
+          W
         </button>
         <button
           className="dpad-btn dpad-left"
           onClick={() => onMove('west')}
           disabled={controlsDisabled}
         >
-          &larr;
+          A
         </button>
         <button
           className="dpad-btn dpad-down"
           onClick={() => onMove('south')}
           disabled={controlsDisabled}
         >
-          &darr;
+          S
         </button>
         <button
           className="dpad-btn dpad-right"
           onClick={() => onMove('east')}
           disabled={controlsDisabled}
         >
-          &rarr;
+          D
         </button>
       </div>
 
