@@ -1,15 +1,12 @@
-import type { Direction, GameState } from '../types/game';
+import type { GameState } from '../types/game';
 
 interface GameHudProps {
   game: GameState;
-  isMoving: boolean;
-  onMove: (direction: Direction) => void;
   onReset: () => void;
 }
 
-export function GameHud({ game, isMoving, onMove, onReset }: GameHudProps) {
+export function GameHud({ game, onReset }: GameHudProps) {
   const isGameOver = game.status !== 'PLAYING';
-  const controlsDisabled = isMoving || isGameOver;
 
   return (
     <aside className="hud-panel">
@@ -45,38 +42,6 @@ export function GameHud({ game, isMoving, onMove, onReset }: GameHudProps) {
           </span>
         </div>
       </div>
-
-      <div className="dpad" aria-label="Ship movement controls">
-        <button
-          className="dpad-btn dpad-up"
-          onClick={() => onMove('north')}
-          disabled={controlsDisabled}
-        >
-          W
-        </button>
-        <button
-          className="dpad-btn dpad-left"
-          onClick={() => onMove('west')}
-          disabled={controlsDisabled}
-        >
-          A
-        </button>
-        <button
-          className="dpad-btn dpad-down"
-          onClick={() => onMove('south')}
-          disabled={controlsDisabled}
-        >
-          S
-        </button>
-        <button
-          className="dpad-btn dpad-right"
-          onClick={() => onMove('east')}
-          disabled={controlsDisabled}
-        >
-          D
-        </button>
-      </div>
-
 
       <button className="reset-btn" onClick={onReset}>
         {isGameOver ? 'Play Again' : 'New Game'}

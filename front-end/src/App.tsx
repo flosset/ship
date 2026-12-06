@@ -41,8 +41,6 @@ function App() {
         <OceanBoard game={game} />
         <GameHud
           game={game}
-          isMoving={isMoving}
-          onMove={move}
           onReset={() => reset()}
         />
       </section>

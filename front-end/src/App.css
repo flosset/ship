@@ -160,51 +160,6 @@
   color: #fff;
 }
 
-.dpad {
-  display: grid;
-  grid-template-columns: repeat(3, 42px);
-  grid-template-rows: repeat(3, 42px);
-  gap: 5px;
-}
-
-.dpad-up {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.dpad-left {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.dpad-down {
-  grid-column: 2;
-  grid-row: 3;
-}
-
-.dpad-right {
-  grid-column: 3;
-  grid-row: 2;
-}
-
-.dpad-btn {
-  border: 1px solid #555;
-  border-radius: 4px;
-  background-color: #2a2a2a;
-  color: #eee;
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.dpad-btn:hover:not(:disabled) {
-  background-color: #3a3a3a;
-}
-
-.dpad-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .controls-hint {
   margin: 0;
   font-size: 0.8rem;

@@ -5,7 +5,7 @@ import java.util.List;
 import com.google.gson.Gson;
 
 /**
- * Snapshot DTO that converts the current Game into JSON using Gson.
+ * Converts the current Game into JSON using Gson
  */
 public class GameState {
     private static final Gson GSON = new Gson();
